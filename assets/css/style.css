@@ -245,14 +245,15 @@ section{ position:relative; z-index:1; }
   filter:grayscale(.35) contrast(1.05) brightness(.85);
 }
 .about__media::after{ content:""; position:absolute; inset:0; border-radius:var(--radius); background:linear-gradient(180deg, transparent 45%, rgba(10,10,14,.5)); }
-.counter{
-  position:absolute; left:-10px; bottom:-10px; z-index:2;
+.about__badge{
+  position:absolute; left:-10px; bottom:-14px; z-index:2;
+  display:flex; align-items:center; gap:14px;
   background:var(--bg-3); border:1px solid var(--line-2); border-radius:var(--radius-s);
-  padding:18px 24px; box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
+  padding:16px 20px; box-shadow:0 24px 60px -30px rgba(0,0,0,.9); max-width:calc(100% - 24px);
 }
-.counter b{ font-family:var(--f-mono); font-size:clamp(40px,6vw,58px); font-weight:700; color:var(--volt); line-height:1; letter-spacing:-.02em; }
-.counter b span{ font-size:.5em; }
-.counter small{ display:block; font-size:13px; color:var(--steel); margin-top:6px; }
+.about__badge svg{ width:30px; height:30px; color:var(--volt); flex:none; }
+.about__badge b{ display:block; font-size:16px; font-weight:600; letter-spacing:-.01em; }
+.about__badge span{ display:block; font-size:12.5px; color:var(--steel); margin-top:3px; }
 
 .checklist{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:16px; }
 .checklist li{ display:flex; gap:16px; align-items:flex-start; }
@@ -500,7 +501,7 @@ section{ position:relative; z-index:1; }
   .reviews__grid{ grid-template-columns:1fr; }
   .footer__grid{ grid-template-columns:1fr; }
   .hero__meta{ gap:16px; }
-  .counter{ left:0; padding:14px 18px; }
+  .about__badge{ left:0; padding:13px 16px; }
   .watio-btn span.label{ display:none; }
   .watio-btn{ padding:14px; }
 }
