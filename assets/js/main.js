@@ -68,31 +68,6 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- Contador de años ---------- */
-  const counter = $("[data-count]");
-  if (counter) {
-    const target = parseInt(counter.dataset.count, 10);
-    const numEl = counter.querySelector(".num");
-    if (reduced) { numEl.textContent = target; }
-    else {
-      const io2 = new IntersectionObserver((en) => {
-        en.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io2.disconnect();
-          const dur = 1400; const t0 = performance.now();
-          const step = (now) => {
-            const p = Math.min(1, (now - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            numEl.textContent = Math.round(target * eased);
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-      }, { threshold: 0.5 });
-      io2.observe(counter);
-    }
-  }
-
   /* ---------- Cursor personalizado (desktop puntero fino) ---------- */
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   if (finePointer && !reduced && window.innerWidth > 900) {
